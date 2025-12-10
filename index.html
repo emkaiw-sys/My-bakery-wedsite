@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Smaragd Bakery — Freshly Baked</title>
+<style>
+  :root{
+    --accent:#ff7a2d;
+    --bg-dark:rgba(5, 5, 5, 0.55);
+    --glass: rgba(255,255,255,0.06);
+    --max-width:1200px;
+    --radius:14px;
+    --nav-gap:22px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    color:#fff;
+    background:#111;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    scroll-behavior:smooth;
+    line-height:1.45;
+  }
+  .site{max-width:var(--max-width); margin:0 auto; padding:24px;}
+
+  /* Header / Nav */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.15));
+    backdrop-filter: blur(6px); border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:var(--max-width); margin:0 auto; padding:12px 20px;}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:700; font-size:18px;}
+  .brand .logo{width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,#ffb07b,#ff7a2d); display:grid; place-items:center; color:#fff; font-weight:800; box-shadow:0 4px 20px rgba(0,0,0,0.5);}
+  nav ul{list-style:none; margin:0; padding:0; display:flex; gap:var(--nav-gap); align-items:center;}
+  nav a{color:rgba(255,255,255,0.92); text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:600; opacity:0.95;}
+  nav a:hover{background: rgba(255,255,255,0.04)}
+  nav a.active{background: rgba(255,255,255,0.06); color:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.55) inset;}
+
+  /* Hero */
+  .hero{min-height:70vh; display:grid; align-items:center; margin:18px 0 36px 0; position:relative; overflow:hidden; border-radius:18px;}
+  .hero .bg{position:absolute; inset:0; background-image:url('https://images.crowdspring.com/blog/wp-content/uploads/2023/05/16174534/bakery-hero.png'); background-size:cover; background-position:center; filter:saturate(105%) contrast(1.02) brightness(0.78); transform:scale(1.02);}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(135deg, rgba(0,0,0,0.45) 15%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.55) 85%); mix-blend-mode:multiply;}
+  .hero .content{position:relative; z-index:2; padding:48px; display:flex; gap:28px; align-items:flex-start;}
+  .hero .left{max-width:640px;}
+  .kicker{display:inline-block; background:linear-gradient(90deg,var(--accent),#ffb88c); color:#fff; padding:8px 12px; border-radius:999px; font-weight:700; margin-bottom:12px; font-size:13px;}
+  h1{font-size:64px; margin:0 0 12px 0; letter-spacing:-1px; font-weight:800; line-height:0.95;}
+  p.lead{margin:0 0 22px 0; color:rgba(255,255,255,0.9); font-size:18px; opacity:0.95;}
+  .cta-row{display:flex; gap:14px; align-items:center;}
+  .btn{display:inline-block; border:0; padding:12px 18px; border-radius:12px; text-decoration:none; font-weight:700; cursor:pointer;}
+  .btn.primary{background:var(--accent); color:#fff; box-shadow:0 8px 30px rgba(255,122,45,0.15);}
+  .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,0.08); color:#fff;}
+  .meta{margin-top:18px; display:flex; gap:18px; align-items:center; color:rgba(255,255,255,0.8); font-weight:600;}
+
+  /* Sections */
+  section{padding:48px 20px;}
+  .section-inner{max-width:var(--max-width); margin:0 auto; padding:0 18px;}
+  .two-col{display:grid; grid-template-columns:1fr 420px; gap:36px; align-items:start;}
+  .menu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:18px;}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; display:flex; gap:12px; align-items:center;}
+  .card img{width:84px; height:84px; object-fit:cover; border-radius:10px;}
+  .card h4{margin:0 0 6px 0; font-size:16px;}
+  .card p{margin:0; font-size:13px; color:rgba(255,255,255,0.8);}
+  .order-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.45);}
+  .form-row{display:flex; gap:10px; margin-bottom:10px;}
+  .form-row input,.form-row select,textarea{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color:#fff; outline:none;}
+  textarea{min-height:100px; resize:vertical;}
+  .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px;}
+  .gallery img{width:100%; height:160px; object-fit:cover; border-radius:10px; cursor:pointer; transition:transform .25s ease;}
+  .gallery img:hover{transform:scale(1.03);}
+  .contact-grid{display:grid; grid-template-columns:1fr 360px; gap:28px;}
+  footer{margin-top:36px; padding:26px 20px; text-align:center; color:rgba(255,255,255,0.7); border-top:1px solid rgba(255,255,255,0.03);}
+  @media (max-width:900px){h1{font-size:46px} .two-col,.contact-grid{grid-template-columns:1fr;} .hero .content{flex-direction:column; padding:30px;} .hero{min-height:60vh;}}
+  @media (max-width:520px){.nav{padding:10px} .brand{font-size:16px} nav ul{gap:12px;font-size:14px} h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<header aria-label="Main header">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">E</div>
+      <div>
+        <div style="font-size:15px">Smaragd Bakery</div>
+        <div style="font-size:12px; opacity:0.8; margin-top:2px">Handcrafted since 1995</div>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home" class="navlink active">Home</a></li>
+        <li><a href="#about" class="navlink">About</a></li>
+        <li><a href="#menu" class="navlink">Menu</a></li>
+        <li><a href="#order" class="navlink">Order</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero" aria-label="Hero: Freshly baked">
+  <div class="bg" role="img" aria-label="Bakery background"></div>
+  <div class="site content">
+    <div class="left">
+        <p>
+      <div class="kicker">Loved by 10,000+ customers</div>
+      </p>
+      <h1>Freshly Baked<br>Every Morning</h1>
+      <p class="lead">Handcrafted pastries and artisan bread made with love and the finest ingredients. Come taste the warmth of our oven.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#order">Order Now →</a>
+        <a class="btn ghost" href="#menu">View Menu</a>
+      </div>
+    <div style="margin-left:auto; width:320px; display:flex; flex-direction:column; gap:12px;">
+      <div style="background:var(--glass); padding:12px; border-radius:12px;">
+        <strong>Today's Special</strong>
+        <div style="font-size:14px; opacity:0.95; margin-top:6px"> Rye bread — dense ,earthy and slightly chewy </div>
+      </div>
+      <div style="background:var(--glass); padding:12px; border-radius:12px;">
+        <strong>Pickup Hours</strong>
+        <div style="font-size:14px; opacity:0.95; margin-top:6px">Mon- Fri 6:00 AM — 8:00 PM</div>
+        <div style="font-size:14px; opacity:0.95; margin-top:6px">Sat - Sun   9:00 AM — 5:00 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-label="About us">
+  <div class="section-inner">
+    <h2 style="margin:0 0 10px 0">About Smaragd Bakery</h2>
+    <div class="two-col">
+      <div>
+        <p style="color:rgba(255,255,255,0.85); margin-top:6px">
+          We are a family-run bakery that focuses on traditional techniques and quality ingredients. From sourdough loaves to delicate pastries, 
+          everything is handmade daily At SMARAGD BAKERY we've been baking with love and care for decades .Every bread ,pastry in handcrafter using the finest ingredients
+          ,keeping our long -standing tradition alive. From everyday treats to Special celebration,we bring warmth ,sweetness and joy to everybite for bread 
+        </p>
+        <ul style="margin-top:14px; color:rgba(255,255,255,0.9)">
+          <li>Locally-sourced flour & dairy</li>
+          <li>Small-batch recipes</li>
+          <li>Friendly customer service</li>
+        </ul>
+        <p style="margin-top:18px">Visit our bakery or order online — fresh treats are waiting.</p>
+      </div>
+      <aside style="display:flex; flex-direction:column; gap:12px;">
+        <img alt="bread on shelf" src="https://png.pngtree.com/thumb_back/fh260/background/20241130/pngtree-warm-golden-bakery-aesthetic-with-assorted-pastries-image_16711409.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:12px;" />
+        <div style="background:var(--glass); padding:12px; border-radius:10px;">
+          <strong>Address</strong><br>45 Escolta Street, Binondo, Manila, 1006, Philippines
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" aria-label="Menu">
+  <div class="section-inner">
+    <h2 style="margin:0 0 10px 0">Menu</h2>
+    <p style="margin-top:8px; color:rgba(255,255,255,0.86)">Our most-loved items — baked fresh every day.</p>
+    <div class="menu-grid">
+      <div class="card">
+        <img src="https://static01.nyt.com/images/2021/04/07/dining/06croissantsrex4-almond/06croissantsrex4-almond-mediumSquareAt3X.jpg" alt="croissant">
+        <div><h4>Almond Croissant <br>₱ 95.00 </h4><p>Buttery, flaky, filled with almond cream.</p></div>
+      </div>
+      <div class="card">
+        <img src="https://i2.wp.com/bakerbettie.com/wp-content/uploads/2019/09/sourdough-tools-13.jpg" alt="bread">
+        <div><h4>Sourdough Loaf<br> ₱ 99.00</h4><p>Long-fermented, tangy crumb, crisp crust.</p></div>
+      </div>
+      <div class="card">
+        <img src="https://baranbakery.com/wp-content/uploads/2024/07/Croissants-20-7-500x500.jpg" alt="croissant">
+        <div><h4>Croissant <br>₱90.00</h4><p>Moist layers with buttercream frosting.</p></div>
+      </div>
+      <div class="card">
+        <img src=" https://www.bakedbyanintrovert.com/wp-content/uploads/2021/02/Baguette-9-768x1152.jpg.webp"alt="baguette">
+        <div><h4>baguette<br>₱90.00 </h4><p> shatteringly crisp, golden-brown crust with a moist, airy interior crumb.</p></div>
+    </div>
+    <div class="card">
+        <img src="https://www.triedandtruerecipe.com/wp-content/uploads/2025/01/How-to-bake-white-bread-1-820x1024.webp"alt="white bread">
+        <div><h4>white bread</h4><p>soft, fluffy and light with a smooth crumb. </p></div>
+    </div>
+    <div class="card">
+        <img src="https://www.browneyedbaker.com/wp-content/uploads/2024/01/ciabatta-25-1200.jpg"alt="Ciabatta">
+        <div><h4>Ciabatta</h4><p>crispy outside with a chewy inside full of big air pocket </p></div>
+    </div>
+    <div class="card">
+        <img src="https://www.daringgourmet.com/wp-content/uploads/2016/01/Rye-Bread-8.jpg"alt="white bread">
+        <div><h4>Rye bread</h4><p>dense ,earthy and slightly chewy </p></div>
+   </div>
+   <div class="card">
+        <img src="https://www.foodies.ph/_recipeimage/237343/pan-de-sal.jpg"alt="pandesal">
+        <div><h4>Pandesal</h4><p>soft ,pillowy inside with a slighty crust breadcrumb coating. </p></div>
+    </div>
+     <div class="card">
+        <img src="https://baranbakery.com/wp-content/uploads/2023/09/Cinnamon-Rolls-12-7.jpg"alt="Cinnamon roll">
+        <div><h4>Cinnamon roll</h4><p>soft tender swirl filled with cinnamon sugar and topped with icing. </p></div>
+   </div>
+   <div class="card">
+        <img src="https://pekis.net/sites/default/files/styles/social_share_1200x628/public/2025-05/danish_pastry.webp?itok=rRC0lliM" alt="danish_pastry"
+        <div><h4>Danish pastry</h4><p>light ,butter pastry topped with creamy custard and fruit. </p></div>
+    </div>
+   
+</section>
+
+<!-- ORDER -->
+<section id="order" aria-label="Order">
+  <div class="section-inner">
+    <h2 style="margin:0 0 10px 0">Order Online</h2>
+    <div class="two-col" style="align-items:start">
+      <div>
+        <p style="margin-top:6px; color:rgba(255,255,255,0.86)">Fill your order details below. This is a static demo form — to accept real orders you'd connect the form to a backend or service.</p>
+        <div style="margin-top:16px" class="order-card">
+          <form id="orderForm" onsubmit="event.preventDefault(); handleOrder()">
+            <div class="form-row">
+              <input required id="name" placeholder="Full name" />
+              <input required id="phone" placeholder="Phone or mobile" />
+            </div>
+            <div class="form-row">
+              <select id="item" required>
+                <option value="">Select item</option>
+                <option value="sourdough">Sourdough Loaf</option>
+                <option value="croissant">Almond Croissant</option>
+                <option value="cookies">Chocolate Chip Cookies</option>
+                <option value="cake">Vanilla Cake (1/4)</option>
+              </select>
+              <input id="qty" type="number" min="1" value="1" />
+            </div>
+            <div style="margin-bottom:10px">
+              <textarea id="notes" placeholder="Pickup date/time or special notes"></textarea>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn primary" type="submit">Place Order</button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('orderForm').reset()">Clear</button>
+            </div>
+          </form>
+          <div id="orderResult" style="margin-top:12px; display:none; color: #fff; padding:8px; border-radius:8px;"></div>
+        </div>
+      </div>
+    
+    
+    </section>  
+    <div class="section-inner">
+    <p style="margin-top:8px; color:rgba(255,255,255,0.86)"</p>
+    <div class="menu-grid">
+            <p>Visit us at 45 Escolta Street, Binondo, Manila, 1006, Philippines </p>
+            <br> Call: (555) 123-4567</br>
+            <p> Email: Smaragd@Bakey1995.com</p>
+            <div>
+                <p>Hours: Mon-Fri 6am-8pm , Sat-Sun 8am-9pm</p>
+                </div>
+            
+        </section>
+    </main>
+
+    <footer>
+        © 1995 Smaragd Bakey  | All Rights Reserved
+    </footer>
+
+</body>
+</html>
+ 
+
+        
